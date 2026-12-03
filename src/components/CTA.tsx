@@ -16,7 +16,7 @@ const CTA = () => {
       <h2 className='text-2xl md:text-3xl font-sans font-bold tracking-tight mb-2 text-neutral-900 dark:text-neutral-100'>
         Let&apos;s build something that doesn&apos;t end up in the GitHub graveyard.
       </h2>
-      <p className='text-sm text-neutral-500 dark:text-neutral-400 my-1 leading-relaxed font-normal'>
+      <p className='text-sm text-muted-foreground my-1 leading-relaxed font-normal'>
         Freelance, full-time, or just vibing with an idea—I&apos;m all ears.
       </p>
       <div className='flex justify-start flex-wrap gap-2.5 mt-6'>
@@ -49,7 +49,6 @@ const IconButton = ({ href, ariaLabel, children }: { href: string, ariaLabel: st
       whileHover={{ y: -3, scale: 1.08 }}
       whileTap={{ scale: 0.92 }}
       transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-      onMouseEnter={() => playTapSound('light')}
       onClick={() => playTapSound('click')}
     >
       <Link 

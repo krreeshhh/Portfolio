@@ -1,22 +1,27 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './style.css'
 import { type Project, projects, upcomingProjects } from '@/data/projects'
 import Link from 'next/link'
-import { IconChevronDown } from '@tabler/icons-react'
+import { IconArrowUpRight } from '@tabler/icons-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ProjectPopup, ProjectCard } from './ProjectsCards'
 import { useOutsideClick } from '@/hooks/useOutsideClick'
-import { useIsMobile } from '@/hooks/isMobile'
 
 function Projects() {
   const [current, setCurrent] = useState<Project | null>(null);
   const ref = useOutsideClick(() => setCurrent(null));
-  const isMobile = useIsMobile();
+
+  useEffect(() => {
+    if (!current) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCurrent(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [current]);
 
   const handleProjectCardClick = (e: React.MouseEvent, project: Project) => {
-    if (isMobile) return;
-
     const target = e.target as HTMLElement;
     if (target.closest('button') || target.closest('a')) {
       return;
@@ -28,17 +33,15 @@ function Projects() {
   const childVariant = {
     hidden: {
       opacity: 0,
-      y: 20,
-      filter: 'blur(8px)',
+      y: 10,
     },
     show: {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
       transition: {
         type: 'spring',
         bounce: 0,
-        duration: 0.4
+        duration: 0.35
       }
     }
   }
@@ -58,7 +61,7 @@ function Projects() {
       initial={'hidden'}
       animate={'show'}
       variants={parentVariant}
-      className='px-4 md:px-8 my-4 pb-8 scroll-mt-30' id='projects'
+      className='py-6 scroll-mt-24' id='projects'
     >
       <AnimatePresence>
         {current && (
@@ -95,13 +98,13 @@ function Projects() {
               onClick={(e) => e.stopPropagation()}
               className="cursor-grab active:cursor-grabbing w-full max-w-[32rem] relative z-50 origin-bottom"
             >
-              <ProjectPopup ref={ref} project={current} />
+              <ProjectPopup ref={ref} project={current} onClose={() => setCurrent(null)} />
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <motion.h2 variants={childVariant} className='text-3xl md:text-4xl my-8 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-neutral-700 dark:to-white'>Projects</motion.h2>
+      <motion.h2 variants={childVariant} className='text-3xl md:text-4xl mb-6 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-white dark:to-neutral-400'>Projects</motion.h2>
 
       <div className='grid md:grid-cols-2 gap-4'>
         {projects.map(project => (
@@ -116,13 +119,17 @@ function Projects() {
         ))}
       </div>
 
-      <Link href={'https://github.com/krreeshhh'} target='_blank'>
-        <button className='flex items-center gap-1 text-sm mx-auto my-8 px-3 py-2 rounded-lg hover:bg-black hover:text-white dark:hover:bg-neutral-900 transition-colors duration-200 cursor-pointer'>
-          See More <IconChevronDown size={16} />
-        </button>
-      </Link>
+      <div className='flex justify-center my-8'>
+        <Link
+          href={'https://github.com/krreeshhh'}
+          target='_blank'
+          className='inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-full border border-border bg-card hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+        >
+          See more on GitHub <IconArrowUpRight size={16} />
+        </Link>
+      </div>
 
-      <motion.h2 variants={childVariant} className='text-3xl md:text-4xl my-10 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-neutral-700 dark:to-white'>Under Construction</motion.h2>
+      <motion.h2 variants={childVariant} className='text-3xl md:text-4xl mt-10 mb-6 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-white dark:to-neutral-400'>Under Construction</motion.h2>
       <div className='grid md:grid-cols-2 gap-4'>
         {upcomingProjects.map(upcomingProject => (
           <div key={upcomingProject.title} className="projects h-full">

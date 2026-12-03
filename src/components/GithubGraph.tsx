@@ -21,7 +21,7 @@ async function getGithubContributions() {
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
   if (!GITHUB_USERNAME || !GITHUB_TOKEN) {
-    console.error('GitHub Credentials missing');
+    console.warn('GitHub Credentials missing');
     return null;
   }
 
@@ -85,8 +85,8 @@ async function GithubGraphContent() {
 
 export default function GithubGraph() {
   return (
-    <Suspense fallback={<div />}>
-      <AnimationWrapper className='px-4 md:px-8 pt-0 pb-8' id='github'>
+    <Suspense fallback={null}>
+      <AnimationWrapper className='py-4' id='github'>
         <GithubGraphContent />
       </AnimationWrapper>
     </Suspense>

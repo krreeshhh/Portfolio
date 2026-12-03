@@ -5,7 +5,7 @@ import { type Project, type UpcomingProject } from '@/data/projects'
 import Link from 'next/link'
 import { Button } from './ui/button'
 import Image from 'next/image'
-import { IconExternalLink } from '@tabler/icons-react'
+import { IconExternalLink, IconX } from '@tabler/icons-react'
 import { FaGithub } from 'react-icons/fa6'
 import { motion } from 'motion/react'
 import { Video } from './ui/video'
@@ -17,13 +17,28 @@ export const ProjectCard = ({ project }: { project: Project | UpcomingProject })
     )
 }
 
-export const ProjectPopup = ({ project, ref }: { project: Project, ref: React.Ref<HTMLDivElement> }) => {
+export const ProjectPopup = ({ project, ref, onClose }: { project: Project, ref: React.Ref<HTMLDivElement>, onClose?: () => void }) => {
     return (
         <motion.div
             ref={ref}
-            className='bg-white/90 dark:bg-neutral-900/90 backdrop-blur-2xl border border-neutral-200/40 dark:border-neutral-800/40 rounded-3xl max-w-[32rem] overflow-hidden relative z-50 shadow-2xl flex flex-col'
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
+            className='bg-white/95 dark:bg-neutral-900/95 backdrop-blur-2xl border border-neutral-200/60 dark:border-neutral-800/60 rounded-3xl max-w-[32rem] overflow-hidden relative z-50 shadow-2xl flex flex-col'
         >
-            <div className="w-12 h-1 bg-neutral-300/60 dark:bg-neutral-700/60 rounded-full mx-auto my-3 shrink-0" />
+            <div className="relative flex items-center justify-center py-3 shrink-0">
+                <div className="w-12 h-1 bg-neutral-300/80 dark:bg-neutral-700/80 rounded-full" />
+                {onClose && (
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Close project details"
+                        className="absolute right-4 top-2.5 flex items-center justify-center w-7 h-7 rounded-full bg-neutral-200/70 dark:bg-neutral-800/80 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                        <IconX size={15} />
+                    </button>
+                )}
+            </div>
             <motion.div className="overflow-hidden mx-4 rounded-2xl border border-border">
                 {
                     project.demoLink ? (

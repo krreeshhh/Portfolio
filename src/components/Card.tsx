@@ -31,17 +31,15 @@ const Card = ({ project }: { project: Project | UpcomingProject }) => {
   const childVariant = {
     hidden: {
       opacity: 0,
-      y: 15,
-      filter: 'blur(8px)',
+      y: 10,
     },
     show: {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
       transition: {
         type: 'spring',
         bounce: 0,
-        duration: 0.4
+        duration: 0.35
       }
     }
   }
@@ -72,7 +70,7 @@ const Card = ({ project }: { project: Project | UpcomingProject }) => {
           <motion.h3 className='text-xl font-semibold tracking-tight my-2 font-sans'>
             {project.title}
           </motion.h3>
-          <motion.p className='text-sm text-neutral-500 dark:text-neutral-400 mb-6 line-clamp-4 font-normal leading-relaxed'>
+          <motion.p className='text-sm text-muted-foreground mb-6 line-clamp-4 font-normal leading-relaxed'>
             {project.description}
           </motion.p>
         </div>

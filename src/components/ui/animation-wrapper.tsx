@@ -6,17 +6,15 @@ import { motion, MotionProps, Variants } from 'motion/react'
 export const childVariant: Variants = {
   initial: {
     opacity: 0,
-    y: 12,
-    filter: 'blur(10px)',
+    y: 8,
   },
   animate: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
       type: 'spring',
       bounce: 0,
-      duration: 0.45,
+      duration: 0.35,
     }
   }
 }

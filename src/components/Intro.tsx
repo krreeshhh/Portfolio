@@ -30,8 +30,8 @@ const heroButtons: IHeroButton[] = [
 
 const Intro = () => {
   return (
-    <AnimationWrapper className='px-4 md:px-8 my-4 scroll-mt-35' id='home'>
-      <div className='flex flex-col md:flex-row justify-between gap-4 '>
+    <AnimationWrapper className='pb-6 pt-2 scroll-mt-28' id='home'>
+      <div className='flex flex-col md:flex-row justify-between gap-4'>
         <div className='flex gap-3 md:gap-4'>
           <motion.div
             variants={childVariant}
@@ -52,11 +52,11 @@ const Intro = () => {
           <div className="flex flex-col justify-center">
             <motion.h1 
               variants={childVariant} 
-              className='text-3xl md:text-[48px] font-sans font-semibold tracking-tight leading-[52.0077px] text-neutral-900 dark:text-neutral-100'
+              className='text-3xl md:text-[48px] font-sans font-semibold tracking-tight leading-tight text-foreground'
             >
               Krish
             </motion.h1>
-            <motion.p variants={childVariant} className='flex gap-1.5 items-center text-xs md:text-sm text-neutral-500 dark:text-neutral-400 mt-1 font-normal'>
+            <motion.p variants={childVariant} className='flex gap-1.5 items-center text-xs md:text-sm text-muted-foreground mt-1 font-normal'>
               18 • <TextAnimation />
             </motion.p>
           </div>

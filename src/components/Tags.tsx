@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'motion/react'
 
 type ItemType = {
   name: string,
@@ -10,7 +9,7 @@ type ItemType = {
 
 export const Tags = ({ items }: { items: ItemType[] }) => {
   return (
-    <div className='flex'>
+    <div className='flex flex-wrap gap-1.5'>
       {
         items.map(i => (
           <TagItem item={i} key={i.name} />
@@ -22,40 +21,13 @@ export const Tags = ({ items }: { items: ItemType[] }) => {
 
 const TagItem = ({ item }: { item: ItemType }) => {
   return (
-    <motion.div
-      layout
-      whileHover={'animate'}
-      whileTap={'animate'}
-      initial={'initial'}
-      className='flex cursor-pointer'
+    <span
+      className='inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100/80 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300 border border-border/60'
     >
-      <motion.div
-        variants={{
-          animate: { paddingRight: 2 }
-        }}
-        transition={{
-          type: 'spring'
-        }}
-        className='flex items-center'
-      >
-        {item.logo ?? <div className='h-6 w-6 rounded-full dark:bg-neutral-200 bg-zinc-800' />}
-      </motion.div>
-      <motion.div
-        variants={{
-          initial: { width: 0 },
-          animate: { width: 'auto' },
-          exit: { width: 0 }
-        }}
-        transition={{
-          type: 'spring',
-          stiffness: 200,
-          damping: 20,
-          mass: 0.5
-        }}
-        className='overflow-hidden whitespace-nowrap font-sans'
-      >
-        {item.name}
-      </motion.div>
-    </motion.div>
+      <span className='flex items-center [&>svg]:w-3.5 [&>svg]:h-3.5'>
+        {item.logo ?? <span className='h-3 w-3 rounded-full dark:bg-neutral-200 bg-zinc-800' />}
+      </span>
+      <span className='whitespace-nowrap font-sans'>{item.name}</span>
+    </span>
   )
 }

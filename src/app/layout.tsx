@@ -135,15 +135,15 @@ export default function RootLayout({
           }}
         />
         <ThemeContextProvider>
-          <div className='sticky top-0 z-50 w-full pt-4 px-4 md:px-8 transition-colors duration-300 pointer-events-none'>
-            <div className='flex justify-between items-center max-w-3xl mx-auto px-2 md:px-4 h-14 border border-neutral-200/25 dark:border-neutral-800/40 bg-neutral-100/60 dark:bg-black/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.02)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.25)] pointer-events-auto'>
+          <header className='sticky top-0 z-50 w-full pt-4 px-4 md:px-8 transition-colors duration-300 pointer-events-none'>
+            <div className='flex justify-between items-center max-w-3xl mx-auto px-3 md:px-4 h-14 border border-neutral-200/60 dark:border-neutral-800/70 bg-white/75 dark:bg-neutral-950/75 backdrop-blur-xl rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] pointer-events-auto'>
               <DarkModeToggle />
               <Navigation />
             </div>
-          </div>
-          <div className='max-w-3xl mx-auto px-4 md:px-8 py-10 relative z-10'>
+          </header>
+          <main className='max-w-3xl mx-auto px-4 md:px-8 py-10 relative z-10'>
             {children}
-          </div>
+          </main>
           
           {/* Ambient background glow orbs */}
           <div className='fixed inset-0 -z-0 overflow-hidden pointer-events-none'>
