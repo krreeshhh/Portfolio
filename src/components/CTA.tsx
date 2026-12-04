@@ -10,16 +10,16 @@ import { playTapSound } from '@/lib/audio'
 const CTA = () => {
   return (
     <div 
-      className='p-6 md:p-10 rounded-[1.75rem] border border-border/80 bg-card text-card-foreground shadow-card transition-colors duration-300'
+      className='my-12 p-8 rounded-3xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.02),0_4px_16px_rgba(0,0,0,0.02)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.1),0_4px_16px_rgba(0,0,0,0.2)] transition-colors duration-300' 
       id='contact'
     >
-      <h2 className='font-sans font-semibold text-[clamp(1.5rem,1.2rem+1.4vw,2rem)] tracking-[-0.035em] leading-tight text-foreground max-w-2xl'>
+      <h2 className='text-2xl md:text-3xl font-sans font-bold tracking-tight mb-2 text-neutral-900 dark:text-neutral-100'>
         Let&apos;s build something that doesn&apos;t end up in the GitHub graveyard.
       </h2>
-      <p className='text-[15px] text-muted-foreground mt-3 leading-relaxed font-normal max-w-xl'>
+      <p className='text-sm text-muted-foreground my-1 leading-relaxed font-normal'>
         Freelance, full-time, or just vibing with an idea—I&apos;m all ears.
       </p>
-      <div className='flex justify-start flex-wrap gap-2.5 mt-7'>
+      <div className='flex justify-start flex-wrap gap-2.5 mt-6'>
         <IconButton href={'mailto:krishnaprasath.7x@gmail.com'} ariaLabel={'Email'}>
           <IconMail className='h-5 w-5' />
         </IconButton>
@@ -46,19 +46,18 @@ const CTA = () => {
 const IconButton = ({ href, ariaLabel, children }: { href: string, ariaLabel: string, children: React.ReactNode }) => {
   return (
     <motion.div
-      className='group'
       whileHover={{ y: -3, scale: 1.08 }}
       whileTap={{ scale: 0.92 }}
-      transition={{ type: 'spring', stiffness: 450, damping: 20 }}
+      transition={{ type: 'spring', stiffness: 500, damping: 18 }}
       onClick={() => playTapSound('click')}
     >
       <Link 
         href={href} 
         target='_blank' 
         aria-label={ariaLabel} 
-        className='block rounded-2xl border border-border/80 bg-card/70 p-3 backdrop-blur-xs transition-colors duration-150 hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-ring'
+        className='block rounded-xl border border-border p-2.5 bg-white/40 dark:bg-neutral-800/20 backdrop-blur-xs transition-colors duration-150 hover:bg-neutral-100 dark:hover:bg-neutral-800/60'
       >
-        <span className='flex items-center justify-center text-neutral-600 dark:text-neutral-300 group-hover:text-accent transition-colors duration-150'>
+        <span className='text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors duration-150'>
           {children}
         </span>
       </Link>

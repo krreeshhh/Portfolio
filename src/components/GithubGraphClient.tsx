@@ -22,13 +22,13 @@ export function GithubGraphClient({ data }: GithubGraphClientProps) {
     <div className='flex flex-col font-sans'>
       <motion.h2
         variants={childVariant}
-        className='section-title mb-5'
+        className='text-3xl md:text-4xl mb-4 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-white dark:to-neutral-400'
       >
         Github
       </motion.h2>
       <motion.div variants={childVariant}>
         <div
-          className="overflow-x-auto rounded-card border border-border/70 bg-card/60 p-4 shadow-card md:p-5"
+          className="overflow-x-auto"
           style={{
             scrollbarWidth: 'none',
             msOverflowStyle: 'none',

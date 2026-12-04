@@ -7,7 +7,7 @@ export const playTapSound = (type: 'light' | 'click' | 'toggle' = 'click') => {
   if (typeof window === 'undefined') return;
 
   try {
-    const AudioContextClass = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
     if (!AudioContextClass) return;
 
     const ctx = new AudioContextClass();
@@ -53,7 +53,7 @@ export const playTapSound = (type: 'light' | 'click' | 'toggle' = 'click') => {
       osc.start(now);
       osc.stop(now + 0.04);
     }
-  } catch {
+  } catch (e) {
     // Fail silently to prevent interrupting UI on browser autoplay block
   }
 };

@@ -30,39 +30,39 @@ const heroButtons: IHeroButton[] = [
 
 const Intro = () => {
   return (
-    <AnimationWrapper className='scroll-mt-28' id='home'>
-      <div className='flex flex-col gap-6 md:flex-row md:items-center md:justify-between'>
-        <div className='flex items-center gap-3 md:gap-4'>
+    <AnimationWrapper className='pb-6 pt-2 scroll-mt-28' id='home'>
+      <div className='flex flex-col md:flex-row justify-between gap-4'>
+        <div className='flex gap-3 md:gap-4'>
           <motion.div
             variants={childVariant}
             whileHover={{ scale: 1.06, rotate: 2 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 350, damping: 18 }}
-            className='overflow-hidden w-max h-max rounded-card shrink-0 border border-border/80 bg-card shadow-card cursor-pointer'
+            className='overflow-hidden w-max h-max rounded-2xl shrink-0 border border-border shadow-[0_1px_2px_rgba(0,0,0,0.02),0_4px_12px_rgba(0,0,0,0.02)] cursor-pointer'
           >
             <Image
               src={'/avatar.webp'}
-              height={80}
-              width={80}
+              height={75}
+              width={75}
               alt='Avatar'
-              className='w-16 h-16 md:w-20 md:h-20'
+              className='w-16 h-16 md:w-[75px] md:h-[75px]'
               priority={true}
             />
           </motion.div>
           <div className="flex flex-col justify-center">
             <motion.h1 
               variants={childVariant} 
-              className='font-sans font-semibold text-[clamp(2.25rem,1.8rem+2.2vw,3.25rem)] tracking-[-0.04em] leading-[1.05] text-foreground'
+              className='text-3xl md:text-[48px] font-sans font-semibold tracking-tight leading-tight text-foreground'
             >
               Krish
             </motion.h1>
-            <motion.p variants={childVariant} className='relative flex gap-1.5 items-center text-xs md:text-sm text-muted-foreground mt-2 font-normal tracking-tight'>
+            <motion.p variants={childVariant} className='flex gap-1.5 items-center text-xs md:text-sm text-muted-foreground mt-1 font-normal'>
               18 • <TextAnimation />
             </motion.p>
           </div>
         </div>
         {/* Motion div below */}
-        <div className='flex flex-row items-center gap-4 md:flex-col md:items-end md:gap-2'>
+        <div className='flex flex-row md:flex-col gap-2 md:gap-1 md:mt-1'>
           {
             heroButtons.map(h => (
               <motion.div variants={childVariant} key={h.text}>
@@ -80,8 +80,8 @@ const Intro = () => {
 }
 
 const AboutMe = () => (
-  <div className='mt-5 max-w-xl flex flex-col gap-2'>
-    <motion.p variants={childVariant} className='text-[15px] leading-relaxed text-muted-foreground'>
+  <div className='text-muted-foreground text-sm my-4 flex flex-col gap-2'>
+    <motion.p variants={childVariant}>
       Frontend, backend, cloud, automation - if it runs, I&apos;ll probably build it.
     </motion.p>
   </div>
