@@ -61,7 +61,7 @@ function Projects() {
       initial={'hidden'}
       animate={'show'}
       variants={parentVariant}
-      className='py-6 scroll-mt-24' id='projects'
+      className='scroll-mt-24' id='projects'
     >
       <AnimatePresence>
         {current && (
@@ -104,15 +104,24 @@ function Projects() {
         )}
       </AnimatePresence>
 
-      <motion.h2 variants={childVariant} className='text-3xl md:text-4xl mb-6 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-white dark:to-neutral-400'>Projects</motion.h2>
+      <motion.h2 variants={childVariant} className='section-title mb-6'>Projects</motion.h2>
 
-      <div className='grid md:grid-cols-2 gap-4'>
+      <div className='grid gap-4 sm:grid-cols-2'>
         {projects.map(project => (
           <motion.div
             key={project.title}
             variants={childVariant}
+            role="button"
+            tabIndex={0}
+            aria-label={`Open ${project.title} details`}
             onClick={(e) => handleProjectCardClick(e, project)}
-            className="projects h-full cursor-pointer"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setCurrent(project);
+              }
+            }}
+            className="projects h-full cursor-pointer rounded-card focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ProjectCard project={project} />
           </motion.div>
@@ -123,14 +132,14 @@ function Projects() {
         <Link
           href={'https://github.com/krreeshhh'}
           target='_blank'
-          className='inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-full border border-border bg-card hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+          className='inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-full border border-border/80 bg-card/70 shadow-card hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
         >
           See more on GitHub <IconArrowUpRight size={16} />
         </Link>
       </div>
 
-      <motion.h2 variants={childVariant} className='text-3xl md:text-4xl mt-10 mb-6 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-white dark:to-neutral-400'>Under Construction</motion.h2>
-      <div className='grid md:grid-cols-2 gap-4'>
+      <motion.h2 variants={childVariant} className='section-title mt-4 mb-6'>Under Construction</motion.h2>
+      <div className='grid gap-4 sm:grid-cols-2'>
         {upcomingProjects.map(upcomingProject => (
           <div key={upcomingProject.title} className="projects h-full">
             <ProjectCard project={upcomingProject} />

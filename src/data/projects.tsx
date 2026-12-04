@@ -1,5 +1,5 @@
-import { IconBrandJavascript, IconBrandNextjs, IconBrandReact, IconBrandTailwind, IconBrandTypescript } from "@tabler/icons-react"
-import { FaPython,FaCss3, FaHtml5  } from "react-icons/fa";
+import { IconBrandReact, IconBrandTailwind, IconBrandTypescript } from "@tabler/icons-react"
+import { FaPython,FaCss3 } from "react-icons/fa";
 import { VscTerminalPowershell } from "react-icons/vsc";
 import { SiHyprland, SiTauri } from "react-icons/si";
 
@@ -28,11 +28,6 @@ export type UpcomingProject = {
   }[]
 }
 
-const Html = {
-  name: 'HTML',
-  logo: <FaHtml5 size={18} />
-}
-
 const CSS = {
   name: 'CSS',
   logo: <FaCss3 size={18} />
@@ -51,11 +46,6 @@ const Tauri = {
 const Hyprland = {
   name: 'Hyprland',
   logo: <SiHyprland size={18} />
-}
-
-const NextJS = {
-  name: 'Next.js',
-  logo: <IconBrandNextjs size={18} />
 }
 
 const React = {
@@ -78,12 +68,6 @@ const TypeScript = {
   name: 'TypeScript',
   logo: <IconBrandTypescript size={18} />
 }
-
-const JavaScript = {
-  name: 'JavaScript',
-  logo: <IconBrandJavascript size={18} />
-}
-
 
 export const projects: Project[] = [
   {

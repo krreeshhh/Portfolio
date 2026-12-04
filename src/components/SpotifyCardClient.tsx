@@ -5,7 +5,7 @@ import { Song } from '@/lib/spotify'
 import Image from 'next/image'
 import Link from 'next/link'
 import { MusicPlayingAnimation } from './ui/music-playing-animation'
-import { IconPlayerPlay } from '@tabler/icons-react'
+import { IconBrandSpotify, IconPlayerPlay } from '@tabler/icons-react'
 import { motion } from "motion/react"
 import { AnimationWrapper, childVariant } from './ui/animation-wrapper'
 
@@ -60,7 +60,7 @@ export default function SpotifyCardClient({ data }: SpotifyCardClientProps) {
       <AnimationWrapper>
         <motion.div
           variants={childVariant}
-          className="w-full h-18 bg-card text-card-foreground border border-border rounded-2xl p-4 flex items-center gap-2"
+          className="w-full h-18 bg-card/70 text-card-foreground border border-border/80 rounded-2xl p-4 flex items-center gap-2 shadow-card"
         >
           <p className="text-sm font-sans tracking-tight">
             No song data available
@@ -80,7 +80,7 @@ export default function SpotifyCardClient({ data }: SpotifyCardClientProps) {
         whileHover={{ y: -2, scale: 1.005 }}
         whileTap={{ scale: 0.985 }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-        className="w-full bg-card text-card-foreground border border-border rounded-2xl p-2.5 flex items-center justify-between gap-3 shadow-[0_1px_2px_rgba(0,0,0,0.01),0_4px_12px_rgba(0,0,0,0.01)] hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] transition-shadow duration-300"
+        className="w-full bg-card/80 text-card-foreground border border-border/80 rounded-2xl p-2.5 flex items-center justify-between gap-3 shadow-card hover:shadow-card-hover transition-shadow duration-300"
       >
         <div className="flex flex-1 items-center gap-3 overflow-hidden">
           <motion.div 
@@ -98,12 +98,7 @@ export default function SpotifyCardClient({ data }: SpotifyCardClientProps) {
           </motion.div>
           <div className='flex-1 min-w-0 mr-2'>
             <div className="flex gap-1.5 items-center mb-0.5">
-              <Image
-                src="/assets/spotify.svg"
-                height={12}
-                width={12}
-                alt="Spotify Logo"
-              />
+              <IconBrandSpotify className="size-3.5 text-[#1DB954]" aria-label="Spotify" />
               <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
                 {isPlaying ? "Listening to" : "Last Played"}
               </p>

@@ -135,21 +135,20 @@ export default function RootLayout({
           }}
         />
         <ThemeContextProvider>
-          <header className='sticky top-0 z-50 w-full pt-4 px-4 md:px-8 transition-colors duration-300 pointer-events-none'>
-            <div className='flex justify-between items-center max-w-3xl mx-auto px-3 md:px-4 h-14 border border-neutral-200/60 dark:border-neutral-800/70 bg-white/75 dark:bg-neutral-950/75 backdrop-blur-xl rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] pointer-events-auto'>
+          <header className='sticky top-0 z-50 w-full pt-4 px-4 md:px-6 transition-colors duration-300 pointer-events-none'>
+            <div className='flex justify-between items-center max-w-4xl mx-auto px-3 md:px-4 h-14 border border-border/80 bg-white/70 dark:bg-neutral-950/70 backdrop-blur-xl rounded-2xl shadow-card pointer-events-auto'>
               <DarkModeToggle />
               <Navigation />
             </div>
           </header>
-          <main className='max-w-3xl mx-auto px-4 md:px-8 py-10 relative z-10'>
+          <main className='max-w-3xl mx-auto px-4 md:px-8 py-14 md:py-20 relative z-10'>
             {children}
           </main>
           
           {/* Ambient background glow orbs */}
           <div className='fixed inset-0 -z-0 overflow-hidden pointer-events-none'>
-            <div className='absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-br from-indigo-500/10 to-teal-500/10 blur-[130px] dark:from-indigo-950/15 dark:to-teal-950/15 transition-colors duration-300' />
-            <div className='absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-gradient-to-br from-purple-500/10 to-pink-500/10 blur-[130px] dark:from-purple-950/15 dark:to-pink-950/15 transition-colors duration-300' />
-            <div className='absolute bottom-[-10%] left-[20%] w-[45%] h-[45%] rounded-full bg-gradient-to-br from-blue-500/5 to-cyan-500/5 blur-[120px] dark:from-blue-950/10 dark:to-cyan-950/10 transition-colors duration-300' />
+            <div className='absolute -top-[12%] -left-[8%] w-[45%] h-[45%] rounded-full bg-gradient-to-br from-indigo-400/10 to-teal-400/10 blur-[120px] dark:from-indigo-900/20 dark:to-teal-900/20 transition-colors duration-300' />
+            <div className='absolute top-[8%] -right-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-br from-purple-400/10 to-pink-400/10 blur-[120px] dark:from-purple-900/20 dark:to-pink-900/20 transition-colors duration-300' />
           </div>
           
         </ThemeContextProvider>

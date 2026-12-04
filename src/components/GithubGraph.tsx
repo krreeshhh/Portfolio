@@ -80,15 +80,21 @@ async function getGithubContributions() {
 async function GithubGraphContent() {
   const data = await getGithubContributions()
 
-  return <GithubGraphClient data={data} />
+  if (!data || data.length === 0) {
+    return null
+  }
+
+  return (
+    <AnimationWrapper className='scroll-mt-24' id='github'>
+      <GithubGraphClient data={data} />
+    </AnimationWrapper>
+  )
 }
 
 export default function GithubGraph() {
   return (
     <Suspense fallback={null}>
-      <AnimationWrapper className='py-4' id='github'>
-        <GithubGraphContent />
-      </AnimationWrapper>
+      <GithubGraphContent />
     </Suspense>
   )
 }

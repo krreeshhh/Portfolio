@@ -11,11 +11,11 @@ import Skills from '@/components/Skills'
 
 const Home = () => {
   return (
-    <div>
+    <div className='flex flex-col gap-16 md:gap-24'>
       <Intro />
-      <GithubGraph />
       <Skills />
       <Projects />
+      <GithubGraph />
       <CTA />
     </div>
   )

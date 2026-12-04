@@ -53,10 +53,10 @@ const Card = ({ project }: { project: Project | UpcomingProject }) => {
       onMouseMove={handleMouseMove}
       onClick={handleCardClick}
       style={{
-        ['--mouse-x' as any]: `${coords.x}px`,
-        ['--mouse-y' as any]: `${coords.y}px`,
-      }}
-      className='group relative flex h-full min-h-[17.5rem] flex-col justify-between p-6 rounded-2xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.02),0_4px_16px_rgba(0,0,0,0.02)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2),0_4px_16px_rgba(0,0,0,0.3)] transition-colors duration-300 cursor-pointer overflow-hidden'
+        '--mouse-x': `${coords.x}px`,
+        '--mouse-y': `${coords.y}px`,
+      } as React.CSSProperties}
+      className='group relative flex h-full min-h-[17.5rem] flex-col justify-between p-6 rounded-card border border-border/80 bg-card text-card-foreground shadow-card transition-[colors,box-shadow] duration-300 hover:shadow-card-hover cursor-pointer overflow-hidden'
     >
       {/* Interactive hover spotlight background overlay */}
       <div 
@@ -82,7 +82,7 @@ const Card = ({ project }: { project: Project | UpcomingProject }) => {
             <Link
               href={cardLink}
               target={'_blank'}
-              className='group/button rounded-xl border border-border px-3 py-1.5 text-xs font-medium transition-colors duration-200 hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black text-neutral-700 dark:text-neutral-300 flex items-center gap-1 bg-white/50 dark:bg-neutral-800/20 backdrop-blur-xs'
+              className='group/button inline-flex items-center gap-1 rounded-xl border border-border/80 bg-card/70 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 backdrop-blur-xs transition-colors duration-200 hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black focus-visible:ring-2 focus-visible:ring-ring'
               onClick={(e) => {
                 e.stopPropagation();
                 playTapSound('click');

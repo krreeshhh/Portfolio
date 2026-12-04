@@ -25,7 +25,7 @@ async function SpotifyContent() {
 export default function SpotifyCard() {
   return (
     <div className="mt-8 mb-4 px-4 md:px-0">
-      <Suspense fallback={<div className='w-full h-18 bg-card text-card-foreground border border-border rounded-2xl p-4 flex items-center gap-2'>
+      <Suspense fallback={<div className='w-full h-18 bg-card/70 text-card-foreground border border-border/80 rounded-2xl p-4 flex items-center gap-2 shadow-card'>
         <IconLoader2 className='size-5 text-neutral-600 dark:text-neutral-300 animate-spin' />
       </div>}>
         <SpotifyContent />

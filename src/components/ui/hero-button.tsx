@@ -12,7 +12,7 @@ const HeroButton = ({ button }: { button: IHeroButton }) => {
       href={button.href}
       target='_blank'
       prefetch={false}
-      className='flex items-center gap-1 text-sm font-sans text-muted-foreground group'
+      className='inline-flex items-center gap-1.5 rounded-md text-sm font-sans font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground group focus-visible:ring-2 focus-visible:ring-ring'
       onMouseOver={() => setIsHovered(true)}
       onMouseOut={() => setIsHovered(false)}
     >
@@ -34,7 +34,7 @@ const HeroButton = ({ button }: { button: IHeroButton }) => {
         >
           {button.text}
           <motion.span
-            className="block h-px bg-muted-foreground absolute left-0 -bottom-[0.1rem] rounded"
+            className="block h-px bg-accent absolute left-0 -bottom-[0.1rem] rounded"
             initial={{ width: 0 }}
             animate={{
               width: isHovered ? '100%' : 0
