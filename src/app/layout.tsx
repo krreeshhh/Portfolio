@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import Navigation from "@/components/Navigation";
-import DarkModeToggle from "@/components/DarkModeToggle";
+import SwarmProvider from "@/components/SwarmProvider";
 import { ThemeContextProvider } from "@/contexts/ThemeContextProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: ["400"],
+const openMono = localFont({
+  src: [
+    { path: "./fonts/OpenMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/OpenMono-Italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/OpenMono-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/OpenMono-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/OpenMono-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-open-mono",
 });
 
 export const metadata: Metadata = {
@@ -102,8 +97,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased transition-colors duration-200 relative`}
+        className={`${openMono.variable} antialiased transition-colors duration-200 relative`}
       >
+        <Script id="swarm-init" strategy="beforeInteractive">
+          {`try{if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'highlights'in CSS&&window.self===window.top){document.documentElement.classList.add('swarming')}}catch(e){}`}
+        </Script>
         <Script id="ld-json-person" type="application/ld+json" strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -135,18 +133,15 @@ export default function RootLayout({
           }}
         />
         <ThemeContextProvider>
-          <div className='sticky top-0 z-50 w-full pt-4 px-4 md:px-8 transition-colors duration-300 pointer-events-none'>
-            <div className='flex justify-between items-center max-w-3xl mx-auto px-2 md:px-4 h-14 border border-neutral-200/25 dark:border-neutral-800/40 bg-neutral-100/60 dark:bg-black/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.02)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.25)] pointer-events-auto'>
-              <DarkModeToggle />
-              <Navigation />
+          <SwarmProvider>
+            <div className='max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6 relative z-10'>
+              {children}
             </div>
-          </div>
-          <div className='max-w-3xl mx-auto px-4 md:px-8 py-10 relative z-10'>
-            {children}
-          </div>
+            <Navigation />
+          </SwarmProvider>
           
           {/* Ambient background glow orbs */}
-          <div className='fixed inset-0 -z-0 overflow-hidden pointer-events-none'>
+          <div className='fixed inset-0 -z-0 overflow-hidden pointer-events-none' data-swarm-skip>
             <div className='absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-br from-indigo-500/10 to-teal-500/10 blur-[130px] dark:from-indigo-950/15 dark:to-teal-950/15 transition-colors duration-300' />
             <div className='absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-gradient-to-br from-purple-500/10 to-pink-500/10 blur-[130px] dark:from-purple-950/15 dark:to-pink-950/15 transition-colors duration-300' />
             <div className='absolute bottom-[-10%] left-[20%] w-[45%] h-[45%] rounded-full bg-gradient-to-br from-blue-500/5 to-cyan-500/5 blur-[120px] dark:from-blue-950/10 dark:to-cyan-950/10 transition-colors duration-300' />

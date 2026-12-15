@@ -30,7 +30,7 @@ const heroButtons: IHeroButton[] = [
 
 const Intro = () => {
   return (
-    <AnimationWrapper className='px-4 md:px-8 my-4 scroll-mt-35' id='home'>
+    <AnimationWrapper className='scroll-mt-24' id='home'>
       <div className='flex flex-col md:flex-row justify-between gap-4 '>
         <div className='flex gap-3 md:gap-4'>
           <motion.div
@@ -52,7 +52,7 @@ const Intro = () => {
           <div className="flex flex-col justify-center">
             <motion.h1 
               variants={childVariant} 
-              className='text-3xl md:text-[48px] font-sans font-semibold tracking-tight leading-[52.0077px] text-neutral-900 dark:text-neutral-100'
+              className='text-3xl md:text-[48px] font-sans font-semibold tracking-tight leading-tight md:leading-[52px] text-neutral-900 dark:text-neutral-100'
             >
               Krish
             </motion.h1>
@@ -80,7 +80,7 @@ const Intro = () => {
 }
 
 const AboutMe = () => (
-  <div className='text-muted-foreground text-sm my-4 flex flex-col gap-2'>
+  <div className='text-muted-foreground text-sm mt-4 flex flex-col gap-2'>
     <motion.p variants={childVariant}>
       Frontend, backend, cloud, automation - if it runs, I&apos;ll probably build it.
     </motion.p>

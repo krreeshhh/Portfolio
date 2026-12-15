@@ -31,16 +31,16 @@ const skills: Skill[] = [
 function Skills() {
   return (
     <AnimationWrapper
-      className='px-4 md:px-8 pt-1 pb-8 -my-8'
+      className='flex flex-col gap-y-4'
       id='skills'
     >
       <motion.h2 
         variants={childVariant} 
-        className='text-3xl md:text-4xl mt-10 mb-5 font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-neutral-700 dark:to-white'
+        className='text-3xl md:text-4xl font-bold font-sans tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-600 dark:from-neutral-700 dark:to-white'
       >
         Toolkit
       </motion.h2>
-      <div className='flex flex-wrap gap-2.5'>
+      <div className='flex flex-wrap gap-2'>
         {skills.map(skill => (
           <motion.div
             key={skill.name}

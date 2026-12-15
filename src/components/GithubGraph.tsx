@@ -86,7 +86,7 @@ async function GithubGraphContent() {
 export default function GithubGraph() {
   return (
     <Suspense fallback={<div />}>
-      <AnimationWrapper className='px-4 md:px-8 pt-0 pb-8' id='github'>
+      <AnimationWrapper id='github'>
         <GithubGraphContent />
       </AnimationWrapper>
     </Suspense>

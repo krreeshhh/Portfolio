@@ -1,6 +1,9 @@
 #dependencies
 node_modules
 .next
+.vercel
+.wrangler
+tsconfig.tsbuildinfo
 #env
 .env
 .env.local
