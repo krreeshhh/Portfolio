@@ -134,7 +134,7 @@ export default function RootLayout({
         />
         <ThemeContextProvider>
           <SwarmProvider>
-            <div className='min-h-dvh flex flex-col max-w-2xl mx-auto pt-12 sm:pt-24 px-6 relative z-10'>
+            <div className='min-h-dvh flex flex-col max-w-2xl mx-auto pt-4 sm:pt-6 px-6 relative z-10'>
               <div className='flex-1'>
                 {children}
               </div>
