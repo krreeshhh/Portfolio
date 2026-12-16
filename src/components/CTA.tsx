@@ -133,7 +133,7 @@ const CTA = () => {
         <path d="M 0 0 L 210 0 C 245 0 260 44 295 44 L 400 44 L 0 44 Z" />
       </svg>
 
-      <div className="relative z-0 rounded-tr-sm bg-footer pb-22">
+      <div className="relative z-0 rounded-tr-sm bg-footer pb-2">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pt-8 text-sm sm:flex-row sm:items-end sm:justify-between">
           <nav aria-label="Footer routes" className="flex flex-wrap gap-x-6 gap-y-3">
             <FooterColumn heading="Navigate" items={NAVIGATE_LINKS} gapClass="gap-1.5" />

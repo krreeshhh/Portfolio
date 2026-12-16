@@ -15,6 +15,7 @@ import {
 import { SiPeerlist } from 'react-icons/si'
 import { childVariant, AnimationWrapper } from './ui/animation-wrapper'
 import TextAnimation from './ui/text-animation'
+import DarkModeToggle from './DarkModeToggle'
 import { playTapSound } from '@/lib/audio'
 
 export interface IHeroButton {
@@ -160,17 +161,20 @@ const Intro = () => {
                 </Link>
               </div>
 
-              <Link
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                onMouseEnter={() => playTapSound('light')}
-                onClick={() => playTapSound('click')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/80 transition-colors hover:text-foreground hover:border-foreground/30"
-              >
-                <IconFileText className="size-3.5" stroke={1.6} />
-                <span>Resume</span>
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  onMouseEnter={() => playTapSound('light')}
+                  onClick={() => playTapSound('click')}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/80 transition-colors hover:text-foreground hover:border-foreground/30"
+                >
+                  <IconFileText className="size-3.5" stroke={1.6} />
+                  <span>Resume</span>
+                </Link>
+                <DarkModeToggle />
+              </div>
             </motion.div>
 
             {/* Social icon row with slash separators */}

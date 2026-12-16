@@ -3,7 +3,6 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 
-import Navigation from "@/components/Navigation";
 import SwarmProvider from "@/components/SwarmProvider";
 import CTA from "@/components/CTA";
 import { ThemeContextProvider } from "@/contexts/ThemeContextProvider";
@@ -141,7 +140,6 @@ export default function RootLayout({
               </div>
               <CTA />
             </div>
-            <Navigation />
           </SwarmProvider>
           
           {/* Ambient background glow orbs */}
