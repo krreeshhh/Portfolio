@@ -3,14 +3,17 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { motion } from 'motion/react'
 import {
   IconBrandGithub,
   IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandTelegram,
-  IconMail,
   IconFileText,
+  IconHome,
+  IconMail,
+  IconNotes,
 } from '@tabler/icons-react'
 import { SiPeerlist } from 'react-icons/si'
 import { childVariant, AnimationWrapper } from './ui/animation-wrapper'
@@ -70,6 +73,9 @@ const SocialLink = ({
 )
 
 const Intro = () => {
+  const pathname = usePathname() ?? '/'
+  const isBlog = pathname.startsWith('/blog')
+
   return (
     <AnimationWrapper className="scroll-mt-24" id="home">
       <div className="flex w-full flex-col gap-2">
@@ -161,14 +167,40 @@ const Intro = () => {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Link
+                  href="/"
+                  onMouseEnter={() => playTapSound('light')}
+                  onClick={() => playTapSound('click')}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
+                    !isBlog
+                      ? 'border-foreground/30 bg-foreground/10 text-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30'
+                  }`}
+                >
+                  <IconHome className="size-3.5" stroke={1.6} />
+                  <span>Home</span>
+                </Link>
+                <Link
+                  href="/blog"
+                  onMouseEnter={() => playTapSound('light')}
+                  onClick={() => playTapSound('click')}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
+                    isBlog
+                      ? 'border-foreground/30 bg-foreground/10 text-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30'
+                  }`}
+                >
+                  <IconNotes className="size-3.5" stroke={1.6} />
+                  <span>Blog</span>
+                </Link>
                 <Link
                   href="/resume.pdf"
                   target="_blank"
                   rel="noreferrer"
                   onMouseEnter={() => playTapSound('light')}
                   onClick={() => playTapSound('click')}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/80 transition-colors hover:text-foreground hover:border-foreground/30"
+                  className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] text-foreground/80 transition-colors hover:text-foreground hover:border-foreground/30"
                 >
                   <IconFileText className="size-3.5" stroke={1.6} />
                   <span>Resume</span>
