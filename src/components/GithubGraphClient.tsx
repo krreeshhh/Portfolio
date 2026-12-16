@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useId } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import { motion } from 'motion/react'
 import { ActivityCalendar, type Activity } from 'react-activity-calendar'
@@ -9,27 +9,6 @@ import { childVariant } from './ui/animation-wrapper'
 
 interface GithubGraphClientProps {
   data: Activity[] | null
-}
-
-const WavyDashDivider = ({ className = '' }: { className?: string }) => {
-  const patternId = useId()
-  return (
-    <svg aria-hidden="true" className={`block h-2 w-full text-muted-foreground/35 ${className}`}>
-      <defs>
-        <pattern id={patternId} width="24" height="8" patternUnits="userSpaceOnUse">
-          <path
-            d="M0 4C3 1 8 1 12 4S21 7 24 4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeDasharray="3 6"
-            strokeLinecap="round"
-          />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-    </svg>
-  )
 }
 
 export function GithubGraphClient({ data }: GithubGraphClientProps) {
@@ -42,8 +21,6 @@ export function GithubGraphClient({ data }: GithubGraphClientProps) {
 
   return (
     <div className="w-full shrink-0 overflow-hidden font-sans">
-      <WavyDashDivider className="mb-1" />
-
       <motion.div
         variants={childVariant}
         className="flex items-center justify-between border-b border-border/40 px-2 sm:px-4 py-4"
@@ -103,8 +80,6 @@ export function GithubGraphClient({ data }: GithubGraphClientProps) {
           </div>
         )}
       </motion.div>
-
-      <WavyDashDivider className="mt-1" />
     </div>
   )
 }

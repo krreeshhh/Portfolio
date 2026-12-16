@@ -4,24 +4,25 @@ import type { Metadata } from 'next'
 export const runtime = 'edge'
 export const dynamic = 'force-dynamic'
 
-import CTA from '@/components/CTA'
 import GithubGraph from '@/components/GithubGraph'
 import Intro from '@/components/Intro'
 import Projects from '@/components/Projects'
 import BlogSection from '@/components/BlogSection'
 import Skills from '@/components/Skills'
+import { WavyDashDivider } from '@/components/ui/wavy-dash-divider'
 
 const Home = () => {
   return (
-    <main className='min-h-dvh flex flex-col gap-14 relative'>
-      <div className='flex flex-col gap-6'>
-        <Intro />
-        <GithubGraph />
-      </div>
+    <main className='flex flex-col gap-10 relative'>
+      <Intro />
+      <WavyDashDivider />
+      <GithubGraph />
+      <WavyDashDivider />
       <Skills />
+      <WavyDashDivider />
       <Projects />
+      <WavyDashDivider />
       <BlogSection />
-      <CTA />
     </main>
   )
 }

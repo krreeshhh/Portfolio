@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { blogPosts } from '@/data/blog';
 import { BlogPostView } from '@/components/BlogPostView';
-import CTA from '@/components/CTA';
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -32,10 +31,5 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
-  return (
-    <div className="flex flex-col gap-14">
-      <BlogPostView post={post} related={related} />
-      <CTA />
-    </div>
-  );
+  return <BlogPostView post={post} related={related} />;
 }
