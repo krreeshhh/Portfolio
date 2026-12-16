@@ -11,7 +11,6 @@ import {
   IconBrandLinkedin,
   IconBrandTelegram,
   IconFileText,
-  IconFolderCode,
   IconHome,
   IconMail,
   IconNotes,
@@ -150,16 +149,6 @@ const Intro = () => {
                     className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-footer-foreground to-transparent"
                   />
                 )}
-              </Link>
-
-              <Link
-                href="/#projects"
-                onMouseEnter={() => playTapSound('light')}
-                onClick={() => playTapSound('click')}
-                className="relative flex items-center gap-1.5 py-1 text-xs font-medium text-footer-foreground/70 transition-colors hover:text-footer-foreground"
-              >
-                <IconFolderCode className="size-4 shrink-0" stroke={1.6} />
-                <span className="hidden xs:inline sm:inline">Works</span>
               </Link>
 
               <div className="ml-0.5 flex items-center">
