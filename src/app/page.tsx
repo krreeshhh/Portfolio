@@ -8,7 +8,6 @@ import GithubGraph from '@/components/GithubGraph'
 import Intro from '@/components/Intro'
 import Projects from '@/components/Projects'
 import BlogSection from '@/components/BlogSection'
-import Skills from '@/components/Skills'
 import { WavyDashDivider } from '@/components/ui/wavy-dash-divider'
 
 const Home = () => {
@@ -17,8 +16,6 @@ const Home = () => {
       <Intro />
       <WavyDashDivider />
       <GithubGraph />
-      <WavyDashDivider />
-      <Skills />
       <WavyDashDivider />
       <Projects />
       <WavyDashDivider />
