@@ -75,25 +75,15 @@ const Intro = () => {
         {/* Banner */}
         <motion.div
           variants={childVariant}
-          className="relative h-36 sm:h-40 w-full overflow-hidden rounded-xl border border-border/60 bg-neutral-100 dark:bg-neutral-950"
+          className="relative h-36 sm:h-44 w-full overflow-hidden rounded-xl border border-border/60 bg-neutral-950"
         >
-          {/* Subtle grid & ambient gradient */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-40 dark:opacity-25"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.25), transparent 55%), radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.22), transparent 50%), radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.16), transparent 55%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-[0.18] dark:opacity-[0.14]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)',
-              backgroundSize: '24px 24px',
-            }}
+          <Image
+            src="/banner.webp"
+            fill
+            sizes="(min-width: 672px) 624px, 100vw"
+            alt="Developer workspace banner"
+            className="object-cover object-center"
+            priority
           />
 
           {/* Floating ambient particles */}
