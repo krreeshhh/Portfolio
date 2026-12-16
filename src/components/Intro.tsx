@@ -11,6 +11,7 @@ import {
   IconBrandLinkedin,
   IconBrandTelegram,
   IconFileText,
+  IconFolderCode,
   IconHome,
   IconMail,
   IconNotes,
@@ -79,7 +80,7 @@ const Intro = () => {
   return (
     <AnimationWrapper className="scroll-mt-24" id="home">
       <div className="flex w-full flex-col gap-2">
-        {/* Banner */}
+        {/* Banner with top-right folder-tab navigation */}
         <motion.div
           variants={childVariant}
           className="relative h-36 sm:h-44 w-full overflow-hidden rounded-xl border border-border/60 bg-neutral-950"
@@ -92,6 +93,80 @@ const Intro = () => {
             className="object-cover object-center"
             priority
           />
+
+          {/* Top-right stepped folder-tab bar */}
+          <nav
+            aria-label="Primary navigation"
+            className="absolute top-0 right-0 z-20 flex items-center"
+          >
+            {/* Smooth curved left notch */}
+            <svg
+              width="44"
+              height="40"
+              viewBox="0 0 44 40"
+              fill="currentColor"
+              aria-hidden="true"
+              className="h-10 w-11 shrink-0 text-footer -mr-px"
+            >
+              <path d="M 0 0 L 44 0 L 44 40 L 38 40 C 22 40 18 0 0 0 Z" />
+            </svg>
+
+            <div className="flex h-10 items-center gap-3 sm:gap-4 bg-footer pl-1 pr-3 sm:pr-4 text-footer-foreground">
+              <Link
+                href="/"
+                onMouseEnter={() => playTapSound('light')}
+                onClick={() => playTapSound('click')}
+                className={`relative flex items-center gap-1.5 py-1 text-xs font-medium transition-colors ${
+                  !isBlog
+                    ? 'text-footer-foreground'
+                    : 'text-footer-foreground/70 hover:text-footer-foreground'
+                }`}
+              >
+                <IconHome className="size-4 shrink-0" stroke={1.6} />
+                <span>Home</span>
+                {!isBlog && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-footer-foreground to-transparent"
+                  />
+                )}
+              </Link>
+
+              <Link
+                href="/blog"
+                onMouseEnter={() => playTapSound('light')}
+                onClick={() => playTapSound('click')}
+                className={`relative flex items-center gap-1.5 py-1 text-xs font-medium transition-colors ${
+                  isBlog
+                    ? 'text-footer-foreground'
+                    : 'text-footer-foreground/70 hover:text-footer-foreground'
+                }`}
+              >
+                <IconNotes className="size-4 shrink-0" stroke={1.6} />
+                <span>Blog</span>
+                {isBlog && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-footer-foreground to-transparent"
+                  />
+                )}
+              </Link>
+
+              <Link
+                href="/#projects"
+                onMouseEnter={() => playTapSound('light')}
+                onClick={() => playTapSound('click')}
+                className="relative flex items-center gap-1.5 py-1 text-xs font-medium text-footer-foreground/70 transition-colors hover:text-footer-foreground"
+              >
+                <IconFolderCode className="size-4 shrink-0" stroke={1.6} />
+                <span className="hidden xs:inline sm:inline">Works</span>
+              </Link>
+
+              <div className="ml-0.5 flex items-center">
+                <DarkModeToggle />
+              </div>
+            </div>
+          </nav>
 
           {/* Floating ambient particles */}
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -167,46 +242,17 @@ const Intro = () => {
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Link
-                  href="/"
-                  onMouseEnter={() => playTapSound('light')}
-                  onClick={() => playTapSound('click')}
-                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
-                    !isBlog
-                      ? 'border-foreground/30 bg-foreground/10 text-foreground'
-                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30'
-                  }`}
-                >
-                  <IconHome className="size-3.5" stroke={1.6} />
-                  <span>Home</span>
-                </Link>
-                <Link
-                  href="/blog"
-                  onMouseEnter={() => playTapSound('light')}
-                  onClick={() => playTapSound('click')}
-                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
-                    isBlog
-                      ? 'border-foreground/30 bg-foreground/10 text-foreground'
-                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30'
-                  }`}
-                >
-                  <IconNotes className="size-3.5" stroke={1.6} />
-                  <span>Blog</span>
-                </Link>
-                <Link
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  onMouseEnter={() => playTapSound('light')}
-                  onClick={() => playTapSound('click')}
-                  className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] text-foreground/80 transition-colors hover:text-foreground hover:border-foreground/30"
-                >
-                  <IconFileText className="size-3.5" stroke={1.6} />
-                  <span>Resume</span>
-                </Link>
-                <DarkModeToggle />
-              </div>
+              <Link
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                onMouseEnter={() => playTapSound('light')}
+                onClick={() => playTapSound('click')}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/80 transition-colors hover:text-foreground hover:border-foreground/30"
+              >
+                <IconFileText className="size-3.5" stroke={1.6} />
+                <span>Resume</span>
+              </Link>
             </motion.div>
 
             {/* Social icon row with slash separators */}
