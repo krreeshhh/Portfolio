@@ -53,6 +53,12 @@ html {
   scroll-behavior: smooth;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Apple Typography Tweaks */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-sans);
