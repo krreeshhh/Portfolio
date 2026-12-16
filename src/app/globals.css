@@ -111,6 +111,7 @@ html.swarming body {
   z-index: 95;
   pointer-events: none;
   overflow: hidden;
+  contain: layout style;
 }
 
 .sw-gate {
@@ -261,6 +262,15 @@ html.swarming body {
   display: block;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
   transition: scale 0.12s var(--sw-ease);
+}
+
+@media (max-width: 699px) {
+  .sw-cur svg {
+    filter: none;
+  }
+  .sw-tag {
+    box-shadow: none;
+  }
 }
 
 .sw-cur.tap svg {

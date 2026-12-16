@@ -11,6 +11,7 @@ type Task = {
   el: HTMLElement;
   parent: Task | null;
   state: 0 | 1 | 2; // pending, taken, done
+  r?: DOMRect;
   px?: number;
   py?: number;
   saved?: string;
@@ -202,8 +203,20 @@ export function runSwarm(waitMs = 0): SwarmRun {
     tEl.textContent = String(tasks.length);
 
     const mobile = innerWidth < 700;
-    const MAX = mobile ? 14 : 28;
-    const MAX_RUSH = mobile ? 22 : 48;
+    const MAX = mobile ? 7 : 28;
+    const MAX_RUSH = mobile ? 11 : 48;
+    let rectGen = 0;
+    const taskGen = new WeakMap<Task, number>();
+    const onViewportChange = () => { rectGen++; };
+    addEventListener('scroll', onViewportChange, { passive: true });
+    addEventListener('resize', onViewportChange, { passive: true });
+    const cachedRect = (t: Task): DOMRect => {
+      if (!t.r || taskGen.get(t) !== rectGen) {
+        t.r = rectOf(t);
+        taskGen.set(t, rectGen);
+      }
+      return t.r;
+    };
     let rush = 0;
     let pace = 1;
     let lastY = scrollY;
@@ -291,7 +304,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
       const p = t.parent;
       if (p && p.state !== 2) {
         if (p.state !== 1 || p.px === undefined) return false;
-        const pr = p.el.getBoundingClientRect();
+        const pr = cachedRect(p);
         if (r.right > pr.left + pr.width * p.px! + 1 || r.bottom > pr.top + pr.height * p.py! + 1) return false;
       }
       const host = t.kind === 'media' ? t.el.parentElement : t.el;
@@ -304,7 +317,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
       waiting = 0;
       for (const t of tasks) {
         if (t.state !== 0) continue;
-        const r = rectOf(t);
+        const r = cachedRect(t);
         if (passed(r)) finishTask(t);
         else if (t.kind === 'box' && r.left >= innerWidth - 4 && r.top < innerHeight && r.bottom > 0) finishTask(t);
         else if (rush > 0.3 && t.kind === 'box' && r.width * r.height > innerWidth * innerHeight * 0.6 && r.top < innerHeight) finishTask(t);
@@ -331,7 +344,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
     }
 
     function startPoint(t: Task) {
-      const r = rectOf(t);
+      const r = cachedRect(t);
       if (t.kind === 'box' || t.kind === 'line') return { x: r.left, y: Math.max(r.top, 6) };
       if (t.kind === 'media') return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       const k = caretAt(t.node!, 0);
@@ -339,7 +352,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
     }
 
     function workDur(t: Task) {
-      const r = rectOf(t);
+      const r = cachedRect(t);
       if (t.kind === 'box' || t.kind === 'line') return clamp(Math.hypot(r.width, Math.min(r.height, innerHeight)) / 1300, 0.32, 0.78);
       if (t.kind === 'media') return 0.55;
       return clamp(t.node!.length * 0.022, 0.14, 1.25);
@@ -347,7 +360,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
 
     function place(el: HTMLElement, x: number, y: number, w: number, h: number) {
       later(() => {
-        el.style.transform = `translate(${x}px, ${y}px)`;
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         el.style.width = `${Math.max(0, w)}px`;
         el.style.height = `${Math.max(0, h)}px`;
       });
@@ -360,7 +373,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
 
     function work(c: Cursor, p: number) {
       const t = c.task!;
-      const r = rectOf(t);
+      const r = cachedRect(t);
       if (t.kind === 'box' || t.kind === 'line') {
         const top = Math.max(r.top, 6);
         const bottom = Math.max(Math.min(r.bottom, innerHeight - 6), top);
@@ -380,20 +393,20 @@ export function runSwarm(waitMs = 0): SwarmRun {
         label(c, dimsFor(r, r.width, r.height));
       } else {
         const n = Math.round(t.node!.length * p);
-        if (n > c.typed) {
+        if (n !== c.typed) {
           c.typed = n;
           const now = performance.now();
           if (now - c.tickAt > 45) {
             c.tickAt = now;
             playSwarmSound('key', { pan: panAt(c.x) });
           }
-        }
-        t.hidden!.setStart(t.node!, n);
-        const k = caretAt(t.node!, n);
-        if (k.h) {
-          place(c.caret, k.x, k.y, 2, k.h);
-          c.x = k.x + 1;
-          c.y = k.y + k.h;
+          t.hidden!.setStart(t.node!, n);
+          const k = caretAt(t.node!, n);
+          if (k.h) {
+            place(c.caret, k.x, k.y, 2, k.h);
+            c.x = k.x + 1;
+            c.y = k.y + k.h;
+          }
         }
       }
     }
@@ -431,6 +444,8 @@ export function runSwarm(waitMs = 0): SwarmRun {
             c.fy = c.y;
             const s = startPoint(t);
             const d = Math.hypot(s.x - c.x, s.y - c.y);
+            c.tx = s.x;
+            c.ty = s.y;
             c.dur = clamp(d / 1200, 0.22, 0.58) / pace;
             c.bend = d > 80 ? rand(-0.18, 0.18) : 0;
             if (c.fresh) {
@@ -443,10 +458,9 @@ export function runSwarm(waitMs = 0): SwarmRun {
           break;
         }
         case 'move': {
-          const s = startPoint(c.task!);
           const p = ease(Math.min(1, c.t / c.dur));
-          const dx = s.x - c.fx;
-          const dy = s.y - c.fy;
+          const dx = c.tx - c.fx;
+          const dy = c.ty - c.fy;
           const arc = Math.sin(Math.PI * p) * c.bend;
           c.x = c.fx + dx * p - dy * arc;
           c.y = c.fy + dy * p + dx * arc;
@@ -512,7 +526,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
         }
       }
       if (Math.abs(c.x - c.wx) > 0.1 || Math.abs(c.y - c.wy) > 0.1) {
-        const move = `translate(${c.x}px, ${c.y}px)`;
+        const move = `translate3d(${c.x}px, ${c.y}px, 0)`;
         later(() => { c.root.style.transform = move; });
         c.wx = c.x;
         c.wy = c.y;
@@ -537,7 +551,7 @@ export function runSwarm(waitMs = 0): SwarmRun {
       const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
       if ((surveyT -= dt) <= 0) {
         survey();
-        surveyT = 0.12;
+        surveyT = mobile ? 0.22 : 0.12;
       }
       const open = pool.filter((e) => e.t.state === 0).length;
       const free = cursors.filter((c) => c.phase === 'idle' || c.phase === 'rest').length;
@@ -586,6 +600,8 @@ export function runSwarm(waitMs = 0): SwarmRun {
       flush();
       CSS.highlights.delete(HIDE);
       removeEventListener('keydown', onKey, true);
+      removeEventListener('scroll', onViewportChange);
+      removeEventListener('resize', onViewportChange);
       root.remove();
       resolve(skipped ? 'skipped' : 'done');
     }
