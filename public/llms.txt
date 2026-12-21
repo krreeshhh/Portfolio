@@ -1,0 +1,38 @@
+# Sibhi Balamurugan (xibhi)
+
+> I build systems, I break systems, I build systems that build systems, and I build systems that break systems.
+
+Started programming at the age of 13, I got a keen interest towards Cyber Security and have explored multiple dimensions of it. I progressively worked on multiple technologies ranging from software to security to hardware, which gave me a brief exposure towards the industry. You can contact me for a coke or to get your idea into code or to consult for your software, security or hardware needs.
+
+## Experience & Education
+
+- Secure Worldz — Senior Director (Sep 2024 – Present, Remote)
+- Upwork — Freelancer (Jul 2022 – Present, Remote)
+- Sri Ramakrishna College of Arts and Science — B.Sc. Electronics and Communication Systems (Aug 2025 – Apr 2028)
+
+## Skills
+
+- Web App Exploitation
+- Wireless Security Assessment
+- Scripting and Automation
+- 2D/3D Concept Design
+- Physics Programming
+
+## Projects & Writeups
+
+- Phake: A Chrome extension (Manifest V3) that fills forms with fake identity data instead of your real information. Also ships an encrypted local vault and disposable email inboxes. [Website](https://phake.pages.dev/) · [GitHub](https://github.com/xibhi/Phake)
+- clipt: A terminal clipboard manager with local SQLite history, pinning, search, and sharing from the CLI. [GitHub](https://github.com/xibhi/clipt)
+- PigOS: An opinionated Hyprland setup for Arch Linux (compositor, bar, launcher, locker, idle daemon). [GitHub](https://github.com/xibhi/PigOS)
+- plumcake: A sweet way to run AppImages. [GitHub](https://github.com/xibhi/plumcake)
+- Behind CVE-2025–26206: Security writeup on discovering a critical CSRF vulnerability at 16. [Writeup](https://xibhi.pages.dev/writeups/CVE-2025-26206) · [GitHub](https://github.com/xibhi/CVE-2025-26206)
+- Why My Penquin Walked Toward the Mountain: Essay on building V2 and maintenance math. [Writeup](https://xibhi.pages.dev/writeups/Penquin)
+
+## Links
+
+- [Portfolio](https://xibhi.pages.dev)
+- [Writeups](https://xibhi.pages.dev/writeups)
+- [GitHub](https://github.com/xibhi)
+- [X](https://x.com/xibhi_)
+- [LinkedIn](https://www.linkedin.com/in/sibhibalamurugan)
+- [Instagram](https://www.instagram.com/_xibhi_)
+- [Discord](https://discord.com/users/xibhi)
