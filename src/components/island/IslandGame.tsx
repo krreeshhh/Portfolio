@@ -1924,7 +1924,7 @@ function addFx(
   on: Hostile | null = null
 ) {
   state.fx.push({ kind, x, y, t: 0, life: FX_LIFE[kind], scale, flip, on });
-  if (state.fx.length > 80) state.fx.shift();
+  if (state.fx.length > 40) state.fx.shift();
 }
 
 const enemyHpForWave = (kind: EnemyKind, wave: number) => {
@@ -2288,6 +2288,7 @@ function defeatHostile(state: GameState, e: Hostile, creditKill: boolean, dropLo
         mx = e.x;
         my = e.y;
       }
+      if (state.meats.length >= 16) state.meats.shift();
       state.meats.push({ x: mx, y: my, life: 22, heal: 14, phase: stateRand(state, 3) });
       if (state.meats.length > 14) state.meats.shift();
     }
@@ -2617,6 +2618,19 @@ const shadowGradCache = new WeakMap<
 >();
 const deadTowerCache = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
 const turretByBuildingCache = new WeakMap<Turret[], Map<number, Turret>>();
+const textWidthCache = new Map<string, number>();
+function cachedTextWidth(ctx: CanvasRenderingContext2D, font: string, text: string): number {
+  const key = `${font}|${text}`;
+  const hit = textWidthCache.get(key);
+  if (hit !== undefined) return hit;
+  ctx.font = font;
+  const w = ctx.measureText(text).width;
+  if (textWidthCache.size > 512) textWidthCache.clear();
+  textWidthCache.set(key, w);
+  return w;
+}
+const reusableHiddenProps = new Set<number>();
+const reusableActiveTiles: number[] = [];
 
 const renderCtxState = { low: false, calm: false, time: 0 };
 const zeroImpact = { x: 0, y: 0, flash: 0 };
@@ -3678,7 +3692,7 @@ export function IslandGame() {
       const rect = canvas.getBoundingClientRect();
       view.w = Math.max(1, rect.width);
       view.h = Math.max(1, rect.height);
-      view.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      view.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(view.w * view.dpr);
       canvas.height = Math.round(view.h * view.dpr);
       ctx.imageSmoothingEnabled = false;
@@ -4213,7 +4227,7 @@ export function IslandGame() {
 
         const nonChiefCount = () => state.hostiles.reduce((s, h) => s + (h.kind !== 'chief' ? 1 : 0), 0);
         for (let i = 0; i < 3; i++) {
-          if (nonChiefCount() >= 30) {
+          if (nonChiefCount() >= 18) {
             let cull = state.hostiles.find((h) => h.kind !== 'chief' && h.respawn > 0) ?? null;
             if (!cull) {
               let farD = -1;
@@ -5141,7 +5155,8 @@ export function IslandGame() {
         bridgeTileCache.set(m, bc);
       }
 
-      const activeTiles: number[] = [];
+      const activeTiles = reusableActiveTiles;
+      activeTiles.length = 0;
       const hasTile = (tx: number, ty: number) => bc.tiles.has(ty * m.cols + tx);
       const isWaterTile = (tx: number, ty: number) => !hasTile(tx, ty) && !m.isLand(tx, ty);
 
@@ -5396,8 +5411,9 @@ export function IslandGame() {
             const s = Math.max(0.85, Math.min(1.6, 1 / Math.max(zoom, 0.05)));
             const label = level > 1 ? `${title}  LV${level}` : title;
             ctx.save();
-            ctx.font = `700 ${9 * s}px ${UI_FONT}`;
-            const tw = ctx.measureText(label).width;
+            const font = `700 ${9 * s}px ${UI_FONT}`;
+            ctx.font = font;
+            const tw = cachedTextWidth(ctx, font, label);
             const rh = 30 * s;
             const rw = Math.max(84 * s, tw + 62 * s);
             const ry = y - rh - 8 * s;
@@ -5413,12 +5429,10 @@ export function IslandGame() {
             }
             ctx.textBaseline = 'middle';
             ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(60, 14, 20, 0.85)';
+            ctx.fillText(label, x, ry + 0.5 * rh + s);
             ctx.fillStyle = '#fff1e6';
-            ctx.shadowColor = 'rgba(60, 14, 20, 0.9)';
-            ctx.shadowBlur = 0;
-            ctx.shadowOffsetY = s;
             ctx.fillText(label, x, ry + 0.5 * rh);
-            ctx.shadowColor = 'transparent';
 
             const bwBar = Math.min(rw - 26 * s, 70 * s);
             const bhBar = 6 * s;
@@ -5444,14 +5458,16 @@ export function IslandGame() {
       };
 
       // Props
-      const hiddenProps = new Set<number>();
+      const hiddenProps = reusableHiddenProps;
+      hiddenProps.clear();
       for (const n of state.nodes) hiddenProps.add(n.propIndex);
       for (const f of state.felled) hiddenProps.add(f);
 
-      map.props.forEach((prop, idx) => {
-        if (hiddenProps.has(idx) || !inView(prop.x, prop.y, 160)) return;
+      for (let idx = 0; idx < map.props.length; idx++) {
+        const prop = map.props[idx];
+        if (hiddenProps.has(idx) || !inView(prop.x, prop.y, 160)) continue;
         const spec = PROPS_SPRITES[prop.kind];
-        if (!spec) return;
+        if (!spec) continue;
         const isTree = prop.kind.startsWith('tree');
         const scale = isTree ? 0.8 : 1;
         const w = spec.pitch * scale;
@@ -5463,7 +5479,7 @@ export function IslandGame() {
             drawSprite(ctx, bank, spec, frame, prop.x, prop.y, scale);
           },
         });
-      });
+      }
 
       // Buildings & Turrets
       let turretMap = turretByBuildingCache.get(state.turrets);
@@ -5815,13 +5831,12 @@ export function IslandGame() {
                 const weaponLabel = WEAPONS[Math.min(MAX_WEAPON, player.weapon)].name;
                 const iconS = 13 * s;
                 ctx.save();
-                ctx.font = `700 ${10.5 * s}px ${UI_FONT}`;
-                const nameW = ctx.measureText(nameLabel).width;
+                const nameFont = `700 ${10.5 * s}px ${UI_FONT}`;
+                const weaponFont = `600 ${8.6 * s}px ${UI_FONT}`;
+                const nameW = cachedTextWidth(ctx, nameFont, nameLabel);
                 const waveW = state.wave > 1 ? 26 * s : 0;
-                ctx.font = `700 ${10.5 * s}px ${UI_FONT}`;
-                const goldW = ctx.measureText(String(player.bag.gold)).width;
-                ctx.font = `600 ${8.6 * s}px ${UI_FONT}`;
-                const weaponW = ctx.measureText(weaponLabel).width;
+                const goldW = cachedTextWidth(ctx, nameFont, String(player.bag.gold));
+                const weaponW = cachedTextWidth(ctx, weaponFont, weaponLabel);
                 const bottomRowW = 8 * s + iconS + 3 * s + goldW + 10 * s + iconS + 2 * s + weaponW + 8 * s;
                 const cw = Math.max(120 * s, nameW + waveW * 2 + 22 * s, bottomRowW);
                 const ch = 62 * s;
@@ -6259,9 +6274,11 @@ export function IslandGame() {
       }
 
       if (frameCount % 6 === 0) {
-        bossBarOffset = bossBarRef.current
-          ? bossBarRef.current.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top
-          : 0;
+        if (bossBarRef.current && bossBarOffset === 0) {
+          bossBarOffset = bossBarRef.current.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;
+        } else if (!bossBarRef.current) {
+          bossBarOffset = 0;
+        }
         const smith = getSmithStatus(state);
         if (state.wave !== prevHudWave) {
           prevHudWave = state.wave;
